@@ -1,5 +1,5 @@
 import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react-swc';
+import react from '@vitejs/plugin-react-swc'; // Используйте этот плагин
 import svgr from 'vite-plugin-svgr';
 
 // https://vite.dev/config/
