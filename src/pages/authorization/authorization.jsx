@@ -1,11 +1,12 @@
-import { useEffect, useState } from 'react';
-import { useDispatch, useStore, useSelector } from 'react-redux';
+import { useState } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { Link, Navigate } from 'react-router-dom'
 import { useForm } from 'react-hook-form';
 import * as yup from 'yup';
 import { yupResolver } from '@hookform/resolvers/yup';
 import { server } from '../../bff';
-import { Button, H2, Input } from '../../components';
+import { AuthFormError, Button, H2, Input } from '../../components';
+import { useResetForm } from '../../hooks';
 import { setUser } from '../../actions';
 import { selectUserRole } from '../../selectors';
 import styled from 'styled-components';
@@ -36,14 +37,6 @@ const StyledLink = styled(Link)`
 	font-size: 18px;
 `;
 
-const ErrorMessage = styled.div`
-	margin: 10px 0 0;
-	padding: 10px;
-	font-size: 18px;
-	background-color: #fcadad;
-`;
-
-
 const AuthorizationContainer = ({ className }) => {
 	const {
 		register,
@@ -61,23 +54,10 @@ const AuthorizationContainer = ({ className }) => {
 	const [serverError, setServerError] = useState(null);
 
 	const dispatch = useDispatch();
-	const store = useStore();
 
 	const roleId = useSelector(selectUserRole)
 
-	useEffect(() => {
-		let currentWasLogout = store.getState().app.wasLogout;
-
-		return store.subscribe(() => {
-			let previousWasLogout = currentWasLogout;
-			currentWasLogout = store.getState().app.wasLogout;
-
-			if (currentWasLogout != previousWasLogout) {
-				reset();
-			}
-		});
-
-	}, [reset, store]);
+	useResetForm(reset)
 
 	const onSubmit = ({ login, password }) => {
 		server.authtorize(login, password).then(({ error, res }) => {
@@ -115,7 +95,7 @@ const AuthorizationContainer = ({ className }) => {
 				<Button type="submit" disabled={!!formError}>
 					Авторизоваться
 				</Button>
-				{errorMessage && <ErrorMessage>{errorMessage}</ErrorMessage>}
+				{errorMessage && <AuthFormError>{errorMessage}</AuthFormError>}
 				<StyledLink to="/register">Регистрация</StyledLink>
 			</form>
 		</div>
