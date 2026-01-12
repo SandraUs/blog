@@ -95,13 +95,6 @@
     {
       "author_id": "001",
       "post_id": "001",
-      "published_at": "2046-06-23 11:18",
-      "content": "esth",
-      "id": 1
-    },
-    {
-      "author_id": "001",
-      "post_id": "001",
       "published_at": "2059-12-13 08:28",
       "content": "Мой коммент 1",
       "id": 2
@@ -126,20 +119,6 @@
       "published_at": "2052-08-31 20:10",
       "content": "Мой коммент 4\n",
       "id": 5
-    },
-    {
-      "author_id": "001",
-      "post_id": "001",
-      "published_at": "2036-06-01 17:54",
-      "content": "Мой коммент 5\n",
-      "id": 6
-    },
-    {
-      "author_id": "001",
-      "post_id": "001",
-      "published_at": "2039-04-24 02:50",
-      "content": "коммент 6",
-      "id": 7
     }
   ],
   "sessions": [
