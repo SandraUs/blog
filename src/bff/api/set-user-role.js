@@ -7,4 +7,4 @@ export const setUserRole = (userId, roleId) =>
 		body: JSON.stringify({
 			role_id: roleId,
 		}),
-	}).then((createdUser) => createdUser.json());
+	});

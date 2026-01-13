@@ -6,6 +6,7 @@ import { useDispatch } from 'react-redux';
 import { setUser } from './actions';
 import styled from 'styled-components';
 
+
 const AppColumn = styled.div`
 	display: flex;
 	flex-direction: column;
@@ -17,7 +18,7 @@ const AppColumn = styled.div`
 `;
 
 const Page = styled.div`
-	padding: 120px 0 20px;
+	padding: 120px 0;
 `;
 
 export const Blog = () => {
@@ -46,6 +47,7 @@ export const Blog = () => {
 					<Route path="/users" element={<Users />} />
 					<Route path="/post" element={<div>Новая статья</div>} />
 					<Route path="/post/:id" element={<Post />} />
+					<Route path="/post/:id/edit" element={<Post />} />
 					<Route path="*" element={<div>Ошибка</div>} />
 				</Routes>
 			</Page>
