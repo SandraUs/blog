@@ -1,3 +1,4 @@
+import PropTypes from 'prop-types'
 import { useDispatch, useSelector } from 'react-redux';
 import { openModal, CLOSE_MODAL, removePostAsync } from '../../../../actions';
 import { useNavigate } from 'react-router-dom';
@@ -70,3 +71,9 @@ export const SpecialPanel = styled(SpecialPanelContainer)`
 		top: -1;
 	}
 `;
+
+SpecialPanel.propTypes = {
+	id: PropTypes.string.isRequired,
+	publishedAt: PropTypes.string.isRequired,
+	editButton: PropTypes.node.isRequired,
+}
