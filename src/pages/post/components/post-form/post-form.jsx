@@ -45,6 +45,7 @@ const PostFormContainer = ({
 				<Icon
 								id="fa-floppy-o"
 								size="21px"
+								margin="0 10px 0 0"
 								onClick={onSave}
 							/>}/>
 			<div ref={contentRef} contentEditable={true} suppressContentEditableWarning={true} className="post-text">{content}</div>

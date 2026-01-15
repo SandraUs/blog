@@ -13,6 +13,13 @@
       "registered_at": "2036-12-26 15:02",
       "role_id": 1,
       "id": "6tMkRKZ"
+    },
+    {
+      "login": "alex",
+      "password": "123456",
+      "registed_at": "2052-05-27 01:50",
+      "role_id": 2,
+      "id": "an6JhyJ"
     }
   ],
   "roles": [
@@ -140,7 +147,26 @@
       "published_at": "2037-11-17 14:08",
       "content": "коммент5",
       "id": 6
+    },
+    {
+      "author_id": "001",
+      "post_id": "001",
+      "published_at": "2041-10-12 11:39",
+      "content": "комментарий",
+      "id": 8
     }
   ],
-  "sessions": []
+  "sessions": [
+    {
+      "hash": "0.93791032739331192669141046280856244266033172607422",
+      "user": {
+        "id": "001",
+        "login": "anton",
+        "password": "qwe123",
+        "registeredAt": "2050-09-22",
+        "roleId": 0
+      },
+      "id": 1
+    }
+  ]
 }
